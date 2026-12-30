@@ -1,0 +1,12 @@
+@font-face { font-family: Display; src: url('/prospect-fonts/barlow-condensed-800.woff2'); font-weight: 800; font-display: swap }
+@font-face { font-family: Geist; src: url('/prospect-fonts/geist-latin-variable.woff2'); font-weight: 100 900; font-display: swap }
+body { margin: 0; color: #191a1b; font: 16px/1.6 Geist, Arial, sans-serif; text-align: center }
+main { display: grid; justify-items: center; gap: 18px; width: min(92%, 650px); margin: 4vh auto }
+h1 { font: 800 clamp(40px, 8vw, 68px)/.98 Display, Arial, sans-serif; text-transform: uppercase; text-wrap: balance; margin: 0 }
+p { margin: 0; text-wrap: balance }
+img { display: block; max-width: 100%; height: auto }
+a { color: #c3282f }
+.review-button { background: #c3282f; color: white; font-weight: 600; padding: 16px 28px; text-decoration: none }
+.review-button:hover { background: #a71921 }
+small { color: #60615d }
+footer { border-top: 1px solid #dcded7; padding: 24px 0; font-size: 14px }
