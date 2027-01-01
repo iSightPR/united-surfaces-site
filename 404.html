@@ -18,6 +18,7 @@
     h1, h2 { font: 800 36px/1 Display, Arial, sans-serif; text-transform: uppercase }
     h1 { font-size: clamp(54px, 8vw, 94px) }
     a, span { color: #c3282f; font-weight: 700; text-underline-offset: 4px }
+    footer [data-copyright-year] { color: inherit; font-weight: inherit }
     nav { display: flex; flex-wrap: wrap; gap: 16px 28px }
     .home { display: inline-block; background: #c3282f; color: white; padding: 14px 24px; text-decoration: none; margin-right: 20px }
   </style>
@@ -45,7 +46,10 @@
       <a href="/#estimate">Plan your project</a>
     </nav>
   </main>
-  <footer style="width:min(980px,88%);margin:4vh auto"><a href="/review/">Leave a Google Review</a></footer>
+  <footer style="width:min(980px,88%);margin:4vh auto">
+    <a href="/review/">Leave a Google Review</a><br>
+    <small>© <span data-copyright-year>2027</span><script>document.currentScript.previousElementSibling.textContent = new Date().getFullYear();</script> United Surfaces</small>
+  </footer>
   <a class="us-mobile-call" href="tel:+13033781955" aria-label="Call (303) 378-1955">Call (303) 378-1955</a>
 </body>
 </html>
