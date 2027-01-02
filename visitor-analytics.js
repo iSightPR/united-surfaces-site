@@ -125,7 +125,9 @@
           !form.querySelector('textarea,input[type="tel"],[name*="message" i]') &&
           !(form.querySelector('input[type="email"]') && form.querySelector('input[name*="name" i]'))) return;
       const value = name => form.elements.namedItem(name)?.value.trim() || "";
-      const validEmail = email => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      const validEmail = email => site === "unitedsurfacespro.com"
+        ? /^[^\s@.]+(?:\.[^\s@.]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/i.test(email)
+        : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
       if (site === "djjohnpiazza.com" && form.matches("form.djp-form")) {
         if (!value("names") || !validEmail(value("email")) || !value("phone") || !value("date")) return;
       } else if (site === "sagecrafthandyman.com" && form.matches("form.sagecraft-request-form")) {
@@ -133,6 +135,13 @@
         const email = value("email");
         if (!value("name") || (!phone && !email) || !value("city") || !value("service") || !value("details")) return;
         if (phone && (!/^\+?[\d\s().-]+$/.test(phone) || !/^\d{10,15}$/.test(phone.replace(/\D/g, "")))) return;
+        if (email && !validEmail(email)) return;
+      } else if (site === "unitedsurfacespro.com" && form.closest("#free-quote")) {
+        const phone = value("phone");
+        const location = value("location");
+        const email = value("email");
+        if (!value("name") || !/^[\d\s().+-]+$/.test(phone) || !/^1?\d{10}$/.test(phone.replace(/\D/g, ""))) return;
+        if (!/\p{L}/u.test(location) && !/^\d{5}(-\d{4})?$/.test(location)) return;
         if (email && !validEmail(email)) return;
       } else if (site === "djjohnpiazza.com" && form.noValidate &&
           Array.from(form.elements).some(field =>
